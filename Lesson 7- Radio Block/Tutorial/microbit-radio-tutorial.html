@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Radio Chat – micro:bit Tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Work Sans', sans-serif;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════
+   TOP BAR  (matches screenshot header)
+═══════════════════════════════════════ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #5c5c8a;
+  color: #fff;
+  padding: 0 18px;
+  height: 48px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  position: relative;
+}
+
+.topbar-title {
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.topbar-icons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.topbar-icon {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; cursor: pointer;
+  transition: background .15s;
+}
+.topbar-icon:hover { background: rgba(255,255,255,.28); }
+
+.topbar-avatar {
+  width: 30px; height: 30px;
+  background: #4a4a7a;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .82rem; border: 2px solid rgba(255,255,255,.4);
+}
+
+/* ═══════════════════════════════════════
+   INSTRUCTION PANEL  (top white strip)
+═══════════════════════════════════════ */
+.instruction-panel {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 20px 14px;
+  flex-shrink: 0;
+}
+
+.instruction-text {
+  font-size: .97rem;
+  line-height: 1.65;
+  color: #333;
+  max-width: 860px;
+}
+
+/* inline block label pill — matches MakeCode style */
+.blk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: .88rem;
+  color: #fff;
+  white-space: nowrap;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,.5);
+  text-underline-offset: 2px;
+}
+.blk .blk-icon {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; flex-shrink: 0;
+  background: rgba(255,255,255,.25);
+}
+.blk-radio  { background: #d4007f; }
+.blk-basic  { background: #1b8ece; }
+.blk-input  { background: #c8336a; }
+.blk-onstart{ background: #d4007f; }
+
+/* nav row under instruction */
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  position: relative;
+}
+
+.nav-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+
+.nav-prev {
+  background: #4a90d9;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(74,144,217,.4);
+}
+.nav-prev:hover { background: #357ab8; }
+.nav-prev:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+.nav-next {
+  background: #4a90d9;
+  color: #fff;
+  font-size: .85rem;
+  width: auto; padding: 0 16px;
+  border-radius: 20px;
+  height: 34px;
+  box-shadow: 0 2px 6px rgba(74,144,217,.4);
+  gap: 6px;
+}
+.nav-next:hover { background: #357ab8; }
+.nav-next:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+/* step dots */
+.step-dots {
+  display: flex; gap: 8px; align-items: center;
+}
+.step-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #ccc; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.step-dot.active {
+  background: #4a90d9;
+  transform: scale(1.25);
+}
+.step-dot.done {
+  background: #5cb85c;
+}
+
+/* hint icon left of dots */
+.hint-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #f0c040; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  position: absolute; left: 0;
+  transition: transform .15s;
+}
+.hint-btn:hover { transform: scale(1.1); }
+
+/* ═══════════════════════════════════════
+   MAIN AREA  (toolbox + canvas)
+═══════════════════════════════════════ */
+.main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* TOOLBOX */
+.toolbox {
+  width: 164px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.toolbox-title {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 12px 14px 6px;
+}
+
+.toolbox-search {
+  margin: 4px 10px 10px;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 5px 8px;
+  gap: 6px;
+}
+.toolbox-search input {
+  border: none; background: transparent; outline: none;
+  font-family: inherit; font-size: .82rem; color: #555; width: 100%;
+}
+.toolbox-search .search-icon { color: #aaa; font-size: 13px; }
+
+.toolbox-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: .88rem;
+  font-weight: 500;
+  color: #444;
+  border-radius: 0;
+  transition: background .15s;
+  position: relative;
+}
+.toolbox-cat:hover { background: #f5f5f5; }
+.toolbox-cat.active { background: #f0f0f8; font-weight: 700; }
+.toolbox-cat.highlight {
+  animation: pulse-cat 1.4s ease-in-out 3;
+}
+@keyframes pulse-cat {
+  0%,100% { background: transparent; }
+  50% { background: #fff3d4; }
+}
+
+.cat-icon {
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+.cat-basic  { background: #1b8ece; color: #fff; }
+.cat-input  { background: #c8336a; color: #fff; }
+.cat-math   { background: #5d9b43; color: #fff; }
+.cat-radio  { background: #d4007f; color: #fff; }
+.cat-loops  { background: #e6a800; color: #fff; }
+.cat-logic  { background: #5b80a5; color: #fff; }
+.cat-vars   { background: #a1469e; color: #fff; }
+
+/* CANVAS */
+.canvas {
+  flex: 1;
+  background: #e8e8e8;
+  background-image:
+    radial-gradient(circle, #ccc 1px, transparent 1px);
+  background-size: 24px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* block groups on canvas */
+.canvas-blocks {
+  position: absolute;
+  top: 24px; left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ═══════════════════════════════════════
+   BLOCK VISUALS
+═══════════════════════════════════════ */
+.block-group { display: flex; flex-direction: column; gap: 0; }
+
+/* container/event block (hat shape via top border-radius) */
+.b-hat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px 8px 0 0;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  min-width: 160px;
+  position: relative;
+}
+/* notch at bottom of hat */
+.b-hat::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 14px;
+  width: 24px; height: 8px;
+  background: inherit;
+  border-radius: 0 0 4px 4px;
+  z-index: 1;
+}
+
+/* inner body block */
+.b-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 14px 7px 28px;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  min-width: 180px;
+  border-radius: 0 0 6px 6px;
+  margin-top: 0;
+  position: relative;
+  z-index: 0;
+}
+.b-inner::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 14px;
+  width: 24px; height: 10px;
+  background: inherit;
+  border-radius: 4px 4px 0 0;
+}
+
+/* standalone block (not inside anything) */
+.b-solo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+/* parameter oval */
+.b-param {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: .8rem;
+  font-weight: 700;
+  background: rgba(255,255,255,.25);
+  color: #fff;
+  white-space: nowrap;
+}
+.b-param.dark { background: rgba(0,0,0,.2); }
+.b-param.string { background: rgba(255,255,255,.18); font-style: italic; }
+.b-param.var { background: rgba(161,70,158,.6); }
+
+/* colours */
+.bg-radio  { background: #d4007f; }
+.bg-basic  { background: #1b8ece; }
+.bg-input  { background: #c8336a; }
+.bg-basic-dark { background: #1272a6; }
+.bg-radio-dark { background: #a0005e; }
+.bg-input-dark { background: #992254; }
+
+/* shadow on groups */
+.block-group { filter: drop-shadow(2px 3px 5px rgba(0,0,0,.22)); }
+
+/* ═══════════════════════════════════════
+   DIMMED / HIGHLIGHTED STATES
+═══════════════════════════════════════ */
+.block-group {
+  transition: opacity .3s, transform .3s;
+}
+.block-group.dimmed { opacity: .25; }
+.block-group.highlight-group {
+  filter: drop-shadow(0 0 10px rgba(255,220,0,.8)) drop-shadow(2px 3px 5px rgba(0,0,0,.22));
+}
+
+/* ═══════════════════════════════════════
+   STEP TRANSITIONS
+═══════════════════════════════════════ */
+.step-view { display: none; }
+.step-view.active { display: flex; flex-direction: column; height: 100%; }
+
+/* ═══════════════════════════════════════
+   HINT MODAL
+═══════════════════════════════════════ */
+.hint-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,.4);
+  align-items: center; justify-content: center;
+}
+.hint-overlay.show { display: flex; }
+.hint-box {
+  background: #fff; border-radius: 12px; padding: 28px 30px;
+  max-width: 420px; width: 90%; box-shadow: 0 8px 40px rgba(0,0,0,.3);
+  position: relative;
+}
+.hint-box h3 { font-size: 1.1rem; margin-bottom: 12px; color: #333; }
+.hint-box p  { font-size: .92rem; line-height: 1.6; color: #555; }
+.hint-close {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; font-size: 20px; cursor: pointer; color: #888;
+}
+
+/* ═══════════════════════════════════════
+   DONE SCREEN
+═══════════════════════════════════════ */
+.done-screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: #f9f9ff;
+}
+.done-screen.show { display: flex; }
+.done-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+.done-screen h2 { font-size: 1.7rem; font-weight: 700; color: #333; margin-bottom: 10px; }
+.done-screen p  { font-size: .97rem; color: #666; max-width: 400px; margin-bottom: 28px; }
+.done-btn {
+  background: #4a90d9; color: #fff; border: none; border-radius: 24px;
+  padding: 11px 28px; font-family: inherit; font-size: .95rem; font-weight: 600;
+  cursor: pointer; transition: background .15s;
+}
+.done-btn:hover { background: #357ab8; }
+
+/* ═══════════════════════════════════════
+   PROGRESS TOAST
+═══════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 20px; right: 20px;
+  background: #5cb85c; color: #fff;
+  padding: 10px 20px; border-radius: 20px;
+  font-size: .88rem; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  transform: translateY(60px); opacity: 0;
+  transition: transform .3s, opacity .3s;
+  z-index: 300;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 560px) {
+  .toolbox { width: 130px; }
+  .canvas-blocks { left: 14px; top: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ TOP BAR ═══════ -->
+<div class="topbar">
+  <div></div><!-- spacer -->
+  <div class="topbar-title" id="topbar-title">Radio Chat – Step 1 of 5</div>
+  <div class="topbar-icons">
+    <div class="topbar-icon" title="Home">🏠</div>
+    <div class="topbar-icon" title="Share">🔗</div>
+    <div class="topbar-icon" title="Settings">⚙️</div>
+    <div class="topbar-avatar">H</div>
+  </div>
+</div>
+
+<!-- ═══════ INSTRUCTION PANEL ═══════ -->
+<div class="instruction-panel">
+  <div class="instruction-text" id="instruction-text">
+    <!-- filled by JS -->
+  </div>
+  <div class="nav-row">
+    <button class="hint-btn" id="hint-btn" title="Hint">💡</button>
+    <button class="nav-btn nav-prev" id="btn-prev" onclick="goStep(-1)">&#8592;</button>
+    <div class="step-dots" id="step-dots"></div>
+    <button class="nav-btn nav-next" id="btn-next" onclick="goStep(1)">Next &#8594;</button>
+  </div>
+</div>
+
+<!-- ═══════ MAIN AREA ═══════ -->
+<div class="main-area" id="main-area">
+
+  <!-- TOOLBOX -->
+  <div class="toolbox">
+    <div class="toolbox-title">Toolbox</div>
+    <div class="toolbox-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search..." readonly/>
+    </div>
+    <div class="toolbox-cat" id="tb-basic">
+      <div class="cat-icon cat-basic">⊞</div> Basic
+    </div>
+    <div class="toolbox-cat" id="tb-input">
+      <div class="cat-icon cat-input">○</div> Input
+    </div>
+    <div class="toolbox-cat" id="tb-math">
+      <div class="cat-icon cat-math">±</div> Math
+    </div>
+    <div class="toolbox-cat" id="tb-radio">
+      <div class="cat-icon cat-radio">📡</div> Radio
+    </div>
+    <div class="toolbox-cat" id="tb-loops">
+      <div class="cat-icon cat-loops">↺</div> Loops
+    </div>
+    <div class="toolbox-cat" id="tb-logic">
+      <div class="cat-icon cat-logic">◇</div> Logic
+    </div>
+    <div class="toolbox-cat" id="tb-vars">
+      <div class="cat-icon cat-vars">✦</div> Variables
+    </div>
+  </div>
+
+  <!-- CANVAS -->
+  <div class="canvas" id="canvas">
+    <div class="canvas-blocks" id="canvas-blocks">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+</div><!-- /main-area -->
+
+<!-- DONE SCREEN -->
+<div class="done-screen" id="done-screen">
+  <div class="done-emoji">🎉</div>
+  <h2>You did it!</h2>
+  <p>Your Radio Chat program is complete. Flash it to two micro:bits and press Button A to send a wireless message!</p>
+  <button class="done-btn" onclick="restartTutorial()">↺ Start Again</button>
+</div>
+
+<!-- HINT MODAL -->
+<div class="hint-overlay" id="hint-overlay" onclick="closeHint(event)">
+  <div class="hint-box">
+    <button class="hint-close" onclick="document.getElementById('hint-overlay').classList.remove('show')">✕</button>
+    <h3 id="hint-title">💡 Hint</h3>
+    <p id="hint-text"></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════
+     DATA & LOGIC
+═══════════════════════════════════════════════ -->
+<script>
+/* ──────────────────────────────────────────
+   STEP DATA
+────────────────────────────────────────── */
+const STEPS = [
+
+  /* ── STEP 1 ── Concept: what is radio? */
+  {
+    title: "Radio Chat – Step 1 of 5",
+    instruction: `
+      In this tutorial, you'll build a <strong>wireless messaging program</strong> for two micro:bits.
+      When you press <strong>Button A</strong> on one micro:bit, the word
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>message</span>
+      scrolls across the display of the other — no wires needed!<br/><br/>
+      The <strong>Radio</strong> category gives your micro:bit the ability to
+      send and receive text over the air. Both devices must be tuned to the
+      <strong>same group number</strong> — like two walkie-talkies on the same channel.
+    `,
+    hint: {
+      title: "💡 How does radio work?",
+      text: "Your micro:bit has a built-in 2.4 GHz radio chip. When two micro:bits share the same group number, they can hear each other's messages — a bit like tuning two radios to the same station."
+    },
+    highlightCat: "tb-radio",
+    blocks: {
+      groups: [
+        {
+          id: "g-onstart",
+          state: "show",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on start", suffix: "" }
+          ]
+        }
+      ]
+    }
+  },
+
+  /* ── STEP 2 ── radio set group */
+  {
+    title: "Radio Chat – Step 2 of 5",
+    instruction: `
+      First, add a
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>radio set group (1)</span>
+      block inside the
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>on start</span>
+      block.<br/><br/>
+      From the <span class="blk blk-radio"><span class="blk-icon">📡</span>Radio</span>
+      category, drag <strong>radio set group</strong> into <strong>on start</strong>.
+      Make sure the number is set to <strong>1</strong>.
+      Both micro:bits must use the same group number to communicate.
+    `,
+    hint: {
+      title: "💡 Finding the block",
+      text: "Click the pink 'Radio' category in the Toolbox on the left, then look for 'radio set group'. Drag it inside the 'on start' block — it will snap into place."
+    },
+    highlightCat: "tb-radio",
+    blocks: {
+      groups: [
+        {
+          id: "g-onstart",
+          state: "highlight",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on start", suffix: "" },
+            { type: "inner", colour: "bg-radio",  label: "radio set group", param: "1" }
+          ]
+        }
+      ]
+    }
+  },
+
+  /* ── STEP 3 ── on button A pressed + radio send string */
+  {
+    title: "Radio Chat – Step 3 of 5",
+    instruction: `
+      Now add the <strong>send</strong> behaviour.
+      From the <span class="blk blk-input"><span class="blk-icon">○</span>Input</span>
+      category, drag an
+      <span class="blk blk-input"><span class="blk-icon">○</span>on button A pressed</span>
+      block onto the canvas.<br/><br/>
+      Then, from
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>Radio</span>,
+      place a
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>radio send string</span>
+      block inside it and type <strong>message</strong> in the text field.
+    `,
+    hint: {
+      title: "💡 Two blocks needed",
+      text: "'on button A pressed' lives in the Input category. 'radio send string' lives in Radio. Drag the send block INSIDE the button block — you'll see it snap in."
+    },
+    highlightCat: "tb-input",
+    blocks: {
+      groups: [
+        {
+          id: "g-onstart",
+          state: "show",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on start" },
+            { type: "inner", colour: "bg-radio",  label: "radio set group", param: "1" }
+          ]
+        },
+        {
+          id: "g-btna",
+          state: "highlight",
+          blocks: [
+            { type: "hat",   colour: "bg-input", label: "on button", param: "A", paramStyle: "dark", suffix: "pressed" },
+            { type: "inner", colour: "bg-input",  label: "radio send string", param: '"message"', paramStyle: "string" }
+          ]
+        }
+      ]
+    }
+  },
+
+  /* ── STEP 4 ── on radio received + show string */
+  {
+    title: "Radio Chat – Step 4 of 5",
+    instruction: `
+      Now handle <strong>incoming</strong> messages.
+      From <span class="blk blk-radio"><span class="blk-icon">📡</span>Radio</span>,
+      drag an
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>on radio received (receivedString)</span>
+      block onto the canvas.<br/><br/>
+      Inside it, place a
+      <span class="blk blk-basic"><span class="blk-icon">⊞</span>show string</span>
+      block from
+      <span class="blk blk-basic"><span class="blk-icon">⊞</span>Basic</span>.
+      Then drag the
+      <span class="blk blk-radio"><span class="blk-icon">📡</span>receivedString</span>
+      variable oval from the block's header into the <em>show string</em> slot.
+    `,
+    hint: {
+      title: "💡 The receivedString variable",
+      text: "'receivedString' is a variable automatically created by the 'on radio received' block. It holds whatever text just arrived. Drag that purple oval into the slot inside 'show string'."
+    },
+    highlightCat: "tb-radio",
+    blocks: {
+      groups: [
+        {
+          id: "g-onstart",
+          state: "dimmed",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on start" },
+            { type: "inner", colour: "bg-radio",  label: "radio set group", param: "1" }
+          ]
+        },
+        {
+          id: "g-btna",
+          state: "dimmed",
+          blocks: [
+            { type: "hat",   colour: "bg-input", label: "on button", param: "A", paramStyle: "dark", suffix: "pressed" },
+            { type: "inner", colour: "bg-input",  label: "radio send string", param: '"message"', paramStyle: "string" }
+          ]
+        },
+        {
+          id: "g-recv",
+          state: "highlight",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on radio received", param: "receivedString", paramStyle: "var" },
+            { type: "inner", colour: "bg-basic",  label: "show string", param: "receivedString", paramStyle: "var" }
+          ]
+        }
+      ]
+    }
+  },
+
+  /* ── STEP 5 ── full program + flash */
+  {
+    title: "Radio Chat – Step 5 of 5",
+    instruction: `
+      Your program is complete! Here's the full set of blocks.
+      Click <strong>Download</strong> in MakeCode to save the <code>.hex</code> file,
+      then copy it onto <strong>both</strong> micro:bits.<br/><br/>
+      Power them both up, then press
+      <span class="blk blk-input"><span class="blk-icon">○</span>Button A</span>
+      on one — the word <em>message</em> will scroll on the other's display.
+      Press <strong>Done</strong> when you've tested it! 🎉
+    `,
+    hint: {
+      title: "💡 Flashing both micro:bits",
+      text: "You only need to download once. Connect micro:bit #1 via USB, copy the .hex file into the MICROBIT drive. Then swap to micro:bit #2 and do the same. Both get the same program!"
+    },
+    highlightCat: null,
+    isDone: true,
+    blocks: {
+      groups: [
+        {
+          id: "g-onstart",
+          state: "show",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on start" },
+            { type: "inner", colour: "bg-radio",  label: "radio set group", param: "1" }
+          ]
+        },
+        {
+          id: "g-btna",
+          state: "show",
+          blocks: [
+            { type: "hat",   colour: "bg-input", label: "on button", param: "A", paramStyle: "dark", suffix: "pressed" },
+            { type: "inner", colour: "bg-input",  label: "radio send string", param: '"message"', paramStyle: "string" }
+          ]
+        },
+        {
+          id: "g-recv",
+          state: "show",
+          blocks: [
+            { type: "hat",   colour: "bg-radio", label: "on radio received", param: "receivedString", paramStyle: "var" },
+            { type: "inner", colour: "bg-basic",  label: "show string", param: "receivedString", paramStyle: "var" }
+          ]
+        }
+      ]
+    }
+  }
+];
+
+/* ──────────────────────────────────────────
+   STATE
+────────────────────────────────────────── */
+let currentStep = 0;
+const TOTAL = STEPS.length;
+
+/* ──────────────────────────────────────────
+   RENDER
+────────────────────────────────────────── */
+function render(idx) {
+  const step = STEPS[idx];
+
+  // topbar
+  document.getElementById('topbar-title').textContent = step.title;
+
+  // instruction
+  document.getElementById('instruction-text').innerHTML = step.instruction;
+
+  // dots
+  const dotsEl = document.getElementById('step-dots');
+  dotsEl.innerHTML = '';
+  STEPS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === idx ? ' active' : (i < idx ? ' done' : ''));
+    d.onclick = () => goToStep(i);
+    dotsEl.appendChild(d);
+  });
+
+  // prev/next
+  document.getElementById('btn-prev').disabled = idx === 0;
+  const nextBtn = document.getElementById('btn-next');
+  if (step.isDone) {
+    nextBtn.textContent = 'Done ✓';
+    nextBtn.onclick = () => showDone();
+  } else {
+    nextBtn.innerHTML = 'Next &#8594;';
+    nextBtn.onclick = () => goStep(1);
+    nextBtn.disabled = false;
+  }
+
+  // toolbox highlight
+  document.querySelectorAll('.toolbox-cat').forEach(c => c.classList.remove('active','highlight'));
+  if (step.highlightCat) {
+    const el = document.getElementById(step.highlightCat);
+    if (el) { el.classList.add('active', 'highlight'); }
+  }
+
+  // canvas
+  renderBlocks(step.blocks);
+
+  // hint
+  document.getElementById('hint-btn').onclick = () => showHint(step.hint);
+}
+
+/* ──────────────────────────────────────────
+   BLOCK RENDERING
+────────────────────────────────────────── */
+function renderBlocks(data) {
+  const container = document.getElementById('canvas-blocks');
+  container.innerHTML = '';
+
+  data.groups.forEach(group => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'block-group';
+    groupEl.id = group.id;
+
+    if (group.state === 'dimmed')    groupEl.classList.add('dimmed');
+    if (group.state === 'highlight') groupEl.classList.add('highlight-group');
+
+    group.blocks.forEach((b, i) => {
+      const el = document.createElement('div');
+      const isFirst = i === 0;
+      const isLast  = i === group.blocks.length - 1;
+
+      if (b.type === 'hat') {
+        el.className = `b-hat ${b.colour}`;
+        if (isLast) el.style.borderRadius = '8px';
+      } else if (b.type === 'inner') {
+        el.className = `b-inner ${b.colour}`;
+        if (isLast) el.style.borderRadius = '0 0 8px 8px';
+      } else {
+        el.className = `b-solo ${b.colour}`;
+      }
+
+      // label
+      const lbl = document.createTextNode(b.label + ' ');
+      el.appendChild(lbl);
+
+      // param oval
+      if (b.param) {
+        const oval = document.createElement('span');
+        oval.className = 'b-param' + (b.paramStyle ? ' ' + b.paramStyle : '');
+        oval.textContent = b.param;
+        el.appendChild(oval);
+      }
+
+      // suffix text
+      if (b.suffix) {
+        const sfx = document.createTextNode(' ' + b.suffix);
+        el.appendChild(sfx);
+      }
+
+      groupEl.appendChild(el);
+    });
+
+    container.appendChild(groupEl);
+  });
+}
+
+/* ──────────────────────────────────────────
+   NAVIGATION
+────────────────────────────────────────── */
+function goStep(delta) {
+  const next = currentStep + delta;
+  if (next < 0 || next >= TOTAL) return;
+  goToStep(next);
+}
+
+function goToStep(idx) {
+  currentStep = idx;
+  // hide done screen
+  document.getElementById('done-screen').classList.remove('show');
+  document.getElementById('main-area').style.display = 'flex';
+  render(idx);
+  if (idx > 0) showToast('Step ' + (idx + 1) + ' of ' + TOTAL);
+}
+
+function showDone() {
+  document.getElementById('main-area').style.display = 'none';
+  document.getElementById('done-screen').classList.add('show');
+  // mark all dots done
+  document.querySelectorAll('.step-dot').forEach(d => { d.classList.add('done'); d.classList.remove('active'); });
+}
+
+function restartTutorial() {
+  document.getElementById('done-screen').classList.remove('show');
+  document.getElementById('main-area').style.display = 'flex';
+  goToStep(0);
+}
+
+/* ──────────────────────────────────────────
+   HINT
+────────────────────────────────────────── */
+function showHint(hint) {
+  document.getElementById('hint-title').textContent = hint.title;
+  document.getElementById('hint-text').textContent  = hint.text;
+  document.getElementById('hint-overlay').classList.add('show');
+}
+function closeHint(e) {
+  if (e.target === document.getElementById('hint-overlay'))
+    document.getElementById('hint-overlay').classList.remove('show');
+}
+
+/* ──────────────────────────────────────────
+   TOAST
+────────────────────────────────────────── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✓ ' + msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* ──────────────────────────────────────────
+   INIT
+────────────────────────────────────────── */
+render(0);
+</script>
+</body>
+</html>

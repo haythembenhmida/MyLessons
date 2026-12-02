@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Challenge 5 – Even & Odd Counter (Teacher Key)</title><style>
+:root{--bg:#f4f6fb;--fg:#1d2433;--card:#fff;--mut:#5b6478;--bd:#d9deea;--pur:#6a3fc8;--ok:#e8f7ee;--tip:#fff6dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151d;--fg:#e8ebf3;--card:#1b2030;--mut:#a3abbd;--bd:#2d3548;--pur:#a98bff;--ok:#16301f;--tip:#3a3217}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Poppins,"Segoe UI",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:4px solid var(--pur);color:var(--pur);border-radius:40px;padding:2px 22px;font-weight:700;font-size:26px}
+h1{margin:0;font-size:26px;background:linear-gradient(90deg,#e8584f,#2e9e3b,#e8584f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 8px;font-size:18px}.st{display:flex;gap:10px;margin:10px 0}.st b.n{color:#d6246e;min-width:20px}
+.pl{color:var(--pur);font-weight:800;font-size:22px;line-height:1}
+.bank{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.b{color:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:15px;position:relative;box-shadow:inset 0 -3px rgba(0,0,0,.2);max-width:100%}
+.var{background:#d4393f}.loop{background:#1f9d55}.log{background:#00a0a4}.basic{background:#1e7fe0}.hat{background:#1e7fe0}
+.f{background:#fff;color:#1d2433;border-radius:12px;padding:0 9px;font-style:normal;display:inline-block;min-width:26px;text-align:center;margin:0 2px}
+.f.q{background:#fff3b0;border:2px dashed #b88a00;color:#8a6500;font-weight:800}
+.f.a{background:#c9f5d4;border:2px solid #1f9d55;color:#0b5a2b;font-weight:800}
+.v{background:#f08a8e;border-radius:12px;padding:0 9px;font-style:normal;margin:0 2px}
+.cond{background:#00a0a4;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:0 8px;display:inline-block}
+.m{background:#8a3fb8;border-radius:12px;padding:0 8px;display:inline-block}
+.in{margin:6px 0 4px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.slot{min-height:26px;min-width:160px;border:2px dashed rgba(255,255,255,.6);border-radius:6px}
+.el{margin-top:4px}.t{position:absolute;right:-6px;top:-10px;background:#555;color:#fff;font-size:11px;font-style:normal;border-radius:6px;padding:0 6px}
+.ws{border:2px dashed var(--bd);border-radius:12px;padding:10px;min-height:120px}.ws .hat{border-radius:16px 16px 8px 8px;padding:6px 12px;color:#fff;display:inline-block;font-weight:700}
+.tip{background:var(--tip);border-radius:10px;padding:10px 12px;margin:8px 0}.ok{background:var(--ok);border-radius:10px;padding:10px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:4px 8px;text-align:center}th{background:var(--bd)}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.ops div{border:1px solid var(--bd);border-radius:10px;padding:10px}
+code{background:var(--bd);padding:0 5px;border-radius:5px}.tag{display:inline-block;background:#d6246e;color:#fff;border-radius:8px;padding:0 10px;font-weight:700;font-size:13px}
+</style></head><body><div class="w"><div class="top"><span class="pill">Extend</span><h1>Follow the below instructions</h1><span class="tag">Teacher version · Answer key</span></div>
+<div class="g"><div><div class="card"><h2>Completed program</h2><div class="bank"><div class="b hat"><b>on start</b><div class="in"><div class="b var">set <i class="v">number</i> to <i class="f a">1</i></div><div class="b var">set <i class="v">evens</i> to <i class="f a">0</i></div><div class="b var">set <i class="v">odds</i> to <i class="f a">0</i></div><div class="b loop">while <span class="cond"><i class="v">number</i> <i class="f a">≤</i> <i class="f a">20</i></span><div class="in"><div class="b log">if <span class="cond"><span class="m">remainder of <i class="v">number</i> ÷ <i class="f a">2</i></span> = <i class="f a">0</i></span> then<div class="in"><div class="b var">change <i class="v">evens</i> by 1</div></div><div class="el">else</div><div class="in"><div class="b var">change <i class="v">odds</i> by 1</div></div></div><div class="b var">change <i class="v">number</i> by <i class="f a">1</i></div></div></div><div class="b basic">show string “Even:”</div><div class="b basic">show number <i class="v">evens</i></div><div class="b basic">show string “Odd:”</div><div class="b basic">show number <i class="v">odds</i></div></div></div></div><p style="color:var(--mut)">Green boxes = values the students had to discover.</p></div>
+<div class="ok">✅ <b>Expected output:</b> Even: <b>10</b> · Odd: <b>10</b> (evens: 2,4,…,20 · odds: 1,3,…,19).</div></div>
+<div><div class="card"><h2>Answer key</h2><table><tr><th>Hidden value</th><th>Answer</th><th>Why</th></tr>
+<tr><td>number start</td><td>1</td><td>First number in range</td></tr><tr><td>evens / odds start</td><td>0 / 0</td><td>Nothing counted yet</td></tr>
+<tr><td>while operator + limit</td><td>≤ 20</td><td>20 must be included (&lt; 21 also works)</td></tr>
+<tr><td>remainder divisor</td><td>2</td><td>Even/odd depends on groups of 2</td></tr><tr><td>compared to</td><td>0</td><td>Even → no remainder</td></tr><tr><td>change number by</td><td>1</td><td>Visit every number</td></tr></table></div>
+<div class="card"><h2>Correct block order (Steps)</h2><ol><li>on start: set number, evens, odds</li><li>while number ≤ 20</li><li>if remainder = 0 → change evens; else → change odds</li><li>change number by 1 (last inside loop)</li><li>after loop: show “Even:”, evens, “Odd:”, odds</li></ol></div></div></div>
+<div class="card"><h2>Trace table (use on the board)</h2><table><tr><th>number</th><th>number ÷ 2 remainder</th><th>Type</th><th>—</th><th>evens after</th><th>odds after</th></tr><tr><td>1</td><td>1</td><td>Odd</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>0</td><td>Even</td><td>1</td><td>1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>Odd</td><td>1</td><td>1</td><td>2</td></tr><tr><td>4</td><td>0</td><td>Even</td><td>2</td><td>2</td><td>2</td></tr><tr><td>5</td><td>1</td><td>Odd</td><td>2</td><td>2</td><td>3</td></tr><tr><td>6</td><td>0</td><td>Even</td><td>3</td><td>3</td><td>3</td></tr><tr><td>7</td><td>1</td><td>Odd</td><td>3</td><td>3</td><td>4</td></tr></table></div>
+<div class="card"><h2>Common mistakes and teaching notes</h2><ul>
+<li><b>Forgot “change number”</b> → infinite loop; simulator freezes. Ask: “What makes the while question become false?”</li>
+<li><b>Used &lt; 20</b> → 20 skipped (evens = 9). Ask students to test the last number by hand.</li>
+<li><b>Started at 0</b> → 0 counts as even (evens = 11). Good talking point: 0 is even.</li>
+<li><b>Show blocks inside the loop</b> → totals flash 20 times. Check indentation.</li>
+<li><b>Confused set and change</b> → use the score example from the toolkit.</li>
+<li><b>Alternative:</b> for index from 0 to 19, test remainder of (index + 1) ÷ 2. Accept as correct.</li></ul></div>
+<div class="card"><h2>Assessment (10 points)</h2><table><tr><th>Criterion</th><th>Pts</th></tr><tr><td>Variables created and initialised correctly</td><td>2</td></tr><tr><td>Loop covers exactly 1–20 and ends</td><td>2</td></tr><tr><td>Remainder test and if/else correct</td><td>3</td></tr><tr><td>Results shown with labels, outside loop</td><td>2</td></tr><tr><td>Named “challenge 5”, share link attached</td><td>1</td></tr></table>
+<div class="tip">🚀 <b>Extensions:</b> count multiples of 3; count numbers between 1 and 100; add a button A press to start the count. <b>Discussion:</b> why does evens + odds always equal the total?</div></div>
+
+<div class="card"><h2>🧠 How do I know if a number is even or odd?</h2>
+<p><b>Even</b> numbers split into 2 equal groups with nothing left over. <b>Odd</b> numbers always have one left over.</p>
+<table><tr><th>Number</th><th>Divide by 2</th><th>Left over (remainder)</th><th>Type</th></tr>
+<tr><td>30</td><td>15 groups</td><td>0</td><td>Even</td></tr><tr><td>25</td><td>12 groups + 1 left</td><td>1</td><td>Odd</td></tr><tr><td>44</td><td>22 groups</td><td>0</td><td>Even</td></tr><tr><td>51</td><td>25 groups + 1 left</td><td>1</td><td>Odd</td></tr></table>
+<div class="tip">💡 Rule: remainder 0 → even, remainder 1 → odd.</div></div>
+<div class="card"><h2>🔧 Operators and blocks you will meet</h2><div class="ops">
+<div><b>remainder of a ÷ b</b> (Math)<br>Divides <code>a</code> by <code>b</code> and gives only what is <i>left over</i>. Example: remainder of 17 ÷ 5 = 2, because 5 fits 3 times (15) and 2 are left.</div>
+<div><b>Comparison  =  &lt;  ≤  &gt;  ≥</b> (Logic)<br>Asks a yes/no question. Example: is 7 ≤ 7? <i>Yes</i>. Is 8 &lt; 8? <i>No</i>. Be careful when the last number must be included!</div>
+<div><b>set / change variable</b><br><i>set</i> replaces the value. <i>change by</i> adds to it. Example: score is 4, change score by 3 → 7. Example: set score to 3 → 3.</div>
+<div><b>while … do</b> (Loops)<br>Repeats the blocks inside <i>as long as</i> the question is true, and stops when it becomes false.</div>
+<div><b>if … then … else</b> (Logic)<br>Does one thing if the question is true, otherwise does the other.</div></div></div></div></body></html>

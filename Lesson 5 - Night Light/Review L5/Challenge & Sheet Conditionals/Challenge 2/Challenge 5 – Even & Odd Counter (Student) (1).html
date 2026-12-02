@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Challenge 5 – Even & Odd Counter (Student)</title><style>
+:root{--bg:#f4f6fb;--fg:#1d2433;--card:#fff;--mut:#5b6478;--bd:#d9deea;--pur:#6a3fc8;--ok:#e8f7ee;--tip:#fff6dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151d;--fg:#e8ebf3;--card:#1b2030;--mut:#a3abbd;--bd:#2d3548;--pur:#a98bff;--ok:#16301f;--tip:#3a3217}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Poppins,"Segoe UI",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:4px solid var(--pur);color:var(--pur);border-radius:40px;padding:2px 22px;font-weight:700;font-size:26px}
+h1{margin:0;font-size:26px;background:linear-gradient(90deg,#e8584f,#2e9e3b,#e8584f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 8px;font-size:18px}.st{display:flex;gap:10px;margin:10px 0}.st b.n{color:#d6246e;min-width:20px}
+.pl{color:var(--pur);font-weight:800;font-size:22px;line-height:1}
+.bank{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.b{color:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:15px;position:relative;box-shadow:inset 0 -3px rgba(0,0,0,.2);max-width:100%}
+.var{background:#d4393f}.loop{background:#1f9d55}.log{background:#00a0a4}.basic{background:#1e7fe0}.hat{background:#1e7fe0}
+.f{background:#fff;color:#1d2433;border-radius:12px;padding:0 9px;font-style:normal;display:inline-block;min-width:26px;text-align:center;margin:0 2px}
+.f.q{background:#fff3b0;border:2px dashed #b88a00;color:#8a6500;font-weight:800}
+.f.a{background:#c9f5d4;border:2px solid #1f9d55;color:#0b5a2b;font-weight:800}
+.v{background:#f08a8e;border-radius:12px;padding:0 9px;font-style:normal;margin:0 2px}
+.cond{background:#00a0a4;border:2px solid rgba(255,255,255,.7);border-radius:14px;padding:0 8px;display:inline-block}
+.m{background:#8a3fb8;border-radius:12px;padding:0 8px;display:inline-block}
+.in{margin:6px 0 4px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.slot{min-height:26px;min-width:160px;border:2px dashed rgba(255,255,255,.6);border-radius:6px}
+.el{margin-top:4px}.t{position:absolute;right:-6px;top:-10px;background:#555;color:#fff;font-size:11px;font-style:normal;border-radius:6px;padding:0 6px}
+.ws{border:2px dashed var(--bd);border-radius:12px;padding:10px;min-height:120px}.ws .hat{border-radius:16px 16px 8px 8px;padding:6px 12px;color:#fff;display:inline-block;font-weight:700}
+.tip{background:var(--tip);border-radius:10px;padding:10px 12px;margin:8px 0}.ok{background:var(--ok);border-radius:10px;padding:10px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:4px 8px;text-align:center}th{background:var(--bd)}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.ops div{border:1px solid var(--bd);border-radius:10px;padding:10px}
+code{background:var(--bd);padding:0 5px;border-radius:5px}.tag{display:inline-block;background:#d6246e;color:#fff;border-radius:8px;padding:0 10px;font-weight:700;font-size:13px}
+</style></head><body><div class="w"><h1 style="display:none"></h1><div class="top"><span class="pill">Extend</span><h1>Follow the below instructions</h1><span class="tag">Student version · Lesson 5</span></div>
+<div class="g"><div><div class="card"><h2>Task</h2>Make the micro:bit <b>count the even numbers and the odd numbers between 1 and 20</b>, then show both totals.
+<div class="tip">⚠️ Yellow <b>?</b> boxes are hidden values. Use the steps and the toolkit below to find them. The blocks are <b>not</b> in the right order, and the Step tags show which step each block belongs to.</div></div>
+<div class="card"><h2>Instructions</h2>
+<div class="st"><b class="n">0.</b><div>In <b>Variables</b>, make 3 variables: <code>number</code>, <code>evens</code>, <code>odds</code>. In <b>on start</b>, set each one to its correct starting value. <i>Which number do we test first? How many have we counted before we begin?</i></div></div>
+<div class="st"><b class="n">1.</b><div>From <b>Loops</b>, add the <b>while</b> block under the set blocks. Fill in the <b>comparison</b> so the loop keeps going until <code>number</code> passes the last number.</div></div>
+<div class="st"><b class="n">2.</b><div>Inside the loop, add the <b>if / else</b> block (Logic). Use the <b>remainder</b> block (Math) to test <code>number</code>. If the remainder equals the <b>correct value</b>, the number is even: change <code>evens</code> by 1.</div></div>
+<div class="st"><b class="n">3.</b><div>In the <b>else</b> part, change <code>odds</code> by 1.</div></div>
+<div class="st"><b class="n">4.</b><div>Last block inside the loop: change <code>number</code> so the loop moves on to the next number. <b>Careful:</b> forget this and the loop never stops!</div></div>
+<div class="st"><b class="n">5.</b><div><b>After</b> the loop (not inside it), use <b>Basic</b> blocks to show each label and its total.</div></div>
+<div class="st"><b class="n">6.</b><b>Name</b> your program <b style="color:#e8822f">challenge 5</b> → <b>Create and Copy</b> the <u>Share</u> link → <b>Attach</b> it to your <b style="color:#e11">Lesson 5 assignment</b>.</div>
+</div>
+<div class="ok">✅ <b>Self-check:</b> run the simulator. Evens + odds must add up to <b>how many numbers you checked</b>. If not, look at your starting values and your loop condition.</div></div>
+<div><div class="card"><h2>🧩 Block bank (mixed up!)</h2><div class="bank"><div class="b var">change <i class="v">odds</i> by 1<em class="t">Step 3</em></div><div class="b basic">show string “Even:”<em class="t">Step 5</em></div><div class="b var">set <i class="v">evens</i> to <i class="f q">?</i><em class="t">Step 0</em></div><div class="b var">set <i class="v">odds</i> to <i class="f q">?</i><em class="t">Step 0</em></div><div class="b basic">show number <i class="v">odds</i><em class="t">Step 5</em></div><div class="b log">if <span class="cond"><span class="m">remainder of <i class="v">number</i> ÷ <i class="f q">?</i></span> = <i class="f q">?</i></span> then<div class="in"><div class="slot"></div></div><div class="el">else</div><div class="in"><div class="slot"></div></div><em class="t">Step 2–3</em></div><div class="b var">change <i class="v">evens</i> by 1<em class="t">Step 2</em></div><div class="b var">change <i class="v">number</i> by <i class="f q">?</i><em class="t">Step 4</em></div><div class="b loop">while <span class="cond"><i class="v">number</i> <i class="f q">?</i> <i class="f q">?</i></span><div class="in"><div class="slot"></div></div><em class="t">Step 1</em></div><div class="b var">set <i class="v">number</i> to <i class="f q">?</i><em class="t">Step 0</em></div><div class="b basic">show number <i class="v">evens</i><em class="t">Step 5</em></div><div class="b basic">show string “Odd:”<em class="t">Step 5</em></div></div></div>
+<div class="card"><h2>Your workspace</h2><div class="ws"><span class="hat">on start</span><div style="color:var(--mut);margin:8px">Build your program in MakeCode, then copy the Share link.</div></div></div></div></div>
+<div class="card"><h2>🧠 How do I know if a number is even or odd?</h2>
+<p><b>Even</b> numbers split into 2 equal groups with nothing left over. <b>Odd</b> numbers always have one left over.</p>
+<table><tr><th>Number</th><th>Divide by 2</th><th>Left over (remainder)</th><th>Type</th></tr>
+<tr><td>30</td><td>15 groups</td><td>0</td><td>Even</td></tr><tr><td>25</td><td>12 groups + 1 left</td><td>1</td><td>Odd</td></tr><tr><td>44</td><td>22 groups</td><td>0</td><td>Even</td></tr><tr><td>51</td><td>25 groups + 1 left</td><td>1</td><td>Odd</td></tr></table>
+<div class="tip">💡 Rule to discover: look at the remainder column. What does it tell you? (These examples are outside 1–20 on purpose, so you must work out the program yourself.)</div></div>
+<div class="card"><h2>🔧 Operators and blocks you will meet</h2><div class="ops">
+<div><b>remainder of a ÷ b</b> (Math)<br>Divides <code>a</code> by <code>b</code> and gives only what is <i>left over</i>. Example: remainder of 17 ÷ 5 = 2, because 5 fits 3 times (15) and 2 are left.</div>
+<div><b>Comparison  =  &lt;  ≤  &gt;  ≥</b> (Logic)<br>Asks a yes/no question. Example: is 7 ≤ 7? <i>Yes</i>. Is 8 &lt; 8? <i>No</i>. Be careful when the last number must be included!</div>
+<div><b>set / change variable</b><br><i>set</i> replaces the value. <i>change by</i> adds to it. Example: score is 4, change score by 3 → 7. Example: set score to 3 → 3.</div>
+<div><b>while … do</b> (Loops)<br>Repeats the blocks inside <i>as long as</i> the question is true, and stops when it becomes false.</div>
+<div><b>if … then … else</b> (Logic)<br>Does one thing if the question is true, otherwise does the other.</div></div></div></div></body></html>
