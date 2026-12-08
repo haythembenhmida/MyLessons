@@ -1,5 +1,5 @@
 # MyLessons
-# 🎮 [repo name]: micro:bit Lessons for Grade 9 Digital Technology
+# 🎮 [MyLessons]: Micro:bit Lessons for Grade 9 Digital Technology
 
 A lesson collection for **students and teachers** that makes learning physical computing hands-on and easy to follow. It offers 12 step-by-step micro:bit (MakeCode) lessons, plus extra resources.
 
